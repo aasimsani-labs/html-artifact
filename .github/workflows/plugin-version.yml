@@ -3,6 +3,7 @@ name: plugin-version
 on:
   pull_request:
     branches: [main]
+  merge_group:
 
 jobs:
   check:
@@ -12,4 +13,4 @@ jobs:
         with:
           fetch-depth: 0
       - run: scripts/test-check-plugin-version.sh
-      - run: scripts/check-plugin-version.sh "origin/${{ github.base_ref }}"
+      - run: scripts/check-plugin-version.sh "${{ github.event.merge_group.base_sha || format('origin/{0}', github.base_ref) }}"
